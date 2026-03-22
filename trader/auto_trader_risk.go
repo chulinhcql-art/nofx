@@ -56,10 +56,12 @@ func (at *AutoTrader) checkPositionDrawdown() {
 		}
 
 		var currentPnLPct float64
-		if side == "long" {
-			currentPnLPct = ((markPrice - entryPrice) / entryPrice) * float64(leverage) * 100
-		} else {
-			currentPnLPct = ((entryPrice - markPrice) / entryPrice) * float64(leverage) * 100
+		if entryPrice > 0 {
+			if side == "long" {
+				currentPnLPct = ((markPrice - entryPrice) / entryPrice) * float64(leverage) * 100
+			} else {
+				currentPnLPct = ((entryPrice - markPrice) / entryPrice) * float64(leverage) * 100
+			}
 		}
 
 		// Construct unique position identifier (distinguish long/short)
@@ -81,7 +83,7 @@ func (at *AutoTrader) checkPositionDrawdown() {
 
 		// Calculate drawdown (magnitude of decline from peak)
 		var drawdownPct float64
-		if peakPnLPct > 0 && currentPnLPct < peakPnLPct {
+		if peakPnLPct != 0 && currentPnLPct < peakPnLPct {
 			drawdownPct = ((peakPnLPct - currentPnLPct) / peakPnLPct) * 100
 		}
 
